@@ -134,10 +134,12 @@ class FaceService:
             return
         self.matches.clear()
         self.require_empty, self.last_action = True, now
+        command_id = str(uuid4())
         self.store.record("FACE_ACCESS_GRANTED", {
+            "command_id": command_id,
             "decision": "GRANTED", "actor": name, "user_id": user_id, "mode": "serial",
         })
-        self.access.open(str(uuid4()), "FACEID", utc_now() + timedelta(seconds=5), name)
+        self.access.open(command_id, "FACEID", utc_now() + timedelta(seconds=5), name)
         self.decision = "GRANTED"
 
     def _run(self):

@@ -32,7 +32,18 @@ Dừng Gateway và đóng Serial Monitor để nhả cổng COM. Lệnh dưới 
 & "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" run -d firmware/yolouno-door -e yolouno -t upload
 ```
 
-Khi chuẩn bị demo cập nhật từ xa, giữ mạch ở bản cũ và dùng lệnh **Build** ở trên để tạo file của bản mới hơn. Ví dụ, giữ mạch ở `0.8.5-ota` và build file `0.8.6-ota`.
+### Chuẩn bị demo từ 0.8.3-ota lên 0.8.6-ota
+
+Khi Gateway kết nối MQTT ở chế độ Device, nó tự tải gói mới hơn đang gán trên CoreIOT. Nếu cần giữ bản cũ để quay video, hãy dừng Gateway và bỏ gán gói trong mục **Firmware** của thiết bị trước khi nạp bản cũ. Kiểm tra **Shared attributes → fw_version**. Tắt RPC chỉ vô hiệu hóa lệnh điều khiển cửa.
+
+1. Build bản chính bằng lệnh ở mục 2 để lấy `yolouno-0.8.6-ota.bin`.
+2. Đóng Serial Monitor, giữ Gateway ở trạng thái dừng và nạp bản demo qua USB.
+
+```powershell
+& "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" run -d firmware/yolouno-door -e yolouno-ota-demo -t upload
+```
+
+3. Quay phiên bản `0.8.3-ota` trên web YoloUNO. Với T14, giữ Gateway tắt và cập nhật qua Wi-Fi như dưới đây. Nếu demo riêng luồng CoreIOT, khởi động Gateway và chỉ gán gói mới khi đã ghi nhận bản cũ.
 
 ## 1. Từ web YoloUNO qua Wi-Fi
 

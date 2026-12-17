@@ -119,4 +119,4 @@ Nạp bằng PlatformIO, đóng Serial Monitor rồi chạy Gateway bằng `.\sc
 | Mất điện sát lúc mở | Bản ghi còn; nếu chưa chốt kết quả thì UNKNOWN |
 | Tắt Gateway, thực hiện 20 lượt mở–khóa rồi reboot | Cửa vẫn mở/khóa được. Khi bật lại Gateway, gửi bù 32 sự kiện mới nhất và báo phần thực sự thiếu. Mất ACK hoặc gửi lại dải không làm tăng số thiếu sai hay tạo bản ghi trùng |
 
-Thử lỗi flash, cắt điện và đầy nhật ký trên mô hình thử, không dùng như khóa cửa đang phục vụ thực tế. Cần quan sát độ trễ NVS, servo/radio/nguồn, captive portal trên điện thoại và stack FreeRTOS. Phần cứng không có cảm biến chốt riêng hoặc còi đã được khai báo: cảnh báo hiện là trạng thái trên web/Gateway.
+Thử lỗi flash, cắt điện và đầy nhật ký trên mô hình thử, không dùng như khóa cửa đang phục vụ thực tế. Cần quan sát độ trễ NVS, servo/radio/nguồn, captive portal trên điện thoại và stack FreeRTOS. Mạch không có cảm biến chốt riêng. Khi cửa mở lâu, firmware điều khiển còi thụ động ở GPIO8 và gửi trạng thái cảnh báo cho Gateway.

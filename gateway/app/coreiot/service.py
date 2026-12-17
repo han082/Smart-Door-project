@@ -257,6 +257,10 @@ class CoreIOT:
         gateway_sent = not self.child or self._publish(DEVICE+"telemetry", {
             "gateway_online": True, "device_online": device_online}, qos=0)
         device_sent = self._telemetry(values, qos=0)
+        if device_sent:
+            self.log.info("[Gateway -> CoreIOT] telemetry online=%s door=%s lock=%s opened=%s failed=%s",
+                          device_online, values["door_state"], values["lock_state"],
+                          values.get("opened"), values.get("failed"))
         return gateway_sent and device_sent
 
     def _run(self):
@@ -284,12 +288,17 @@ class CoreIOT:
                     pass
                 else:
                     if generation == self.generation and self.connected.is_set():
+                        method = request.get("method")
+                        self.log.info("[CoreIOT -> Gateway] RPC id=%s method=%s", request_id,
+                                      method if method in ("unlock", "lock") else "INVALID")
                         result = self.rpc(request)
                         if generation == self.generation and self.connected.is_set():
                             if self.child:
-                                self._publish(GATEWAY+"rpc", {"device":self.child, "id":request_id, "data":result})
+                                sent = self._publish(GATEWAY+"rpc", {"device":self.child, "id":request_id, "data":result})
                             else:
-                                self._publish(DEVICE+"rpc/response/"+str(request_id), result)
+                                sent = self._publish(DEVICE+"rpc/response/"+str(request_id), result)
+                            self.log.info("[Gateway -> CoreIOT] RPC id=%s result=%s MQTT=%s",
+                                          request_id, result.get("code"), "ACK" if sent else "UNCONFIRMED")
                 if monotonic() >= next_history and not self._drain_events(active_generation):
                     next_history = monotonic() + 2
             except (sqlite3.Error, ValueError, KeyError, TypeError):
@@ -306,6 +315,7 @@ class CoreIOT:
                     self._outbox_retry()
                 return True
             self.store.outbox_result(row_id, True)
+            self.log.info("[Gateway -> CoreIOT] event row=%s MQTT=ACK", row_id)
             self.pending_event = None
             self.outbox_error = None
 

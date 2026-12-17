@@ -1,6 +1,6 @@
 # Smart Door
 
-Cửa mô phỏng dùng YoloUNO ESP32-S3, SG90, HC-SR04 và Gateway trên laptop. Firmware dùng giao diện đơn giản; Gateway có dashboard riêng.
+Cửa mô phỏng dùng YoloUNO ESP32-S3, SG90, HC-SR04, còi thụ động và Gateway trên laptop. Firmware dùng giao diện đơn giản; Gateway có dashboard riêng.
 
 ## Bắt đầu ở đâu?
 
@@ -31,7 +31,7 @@ Code đang hoạt động nằm trong `firmware/` và `gateway/`. File build c�
 
 ## Chạy Gateway
 
-Tại thư mục gốc, lần đầu:
+Dùng PowerShell trên Windows với CPython 3.11 và PlatformIO. Từ thư mục gốc, cài Gateway lần đầu bằng lệnh sau.
 
 ```powershell
 .\scripts\setup.ps1
@@ -46,7 +46,14 @@ Sau đó chạy:
 - Gateway: [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 - API: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-Mở dashboard và đặt PIN trong lần truy cập đầu tiên. Ông có thể đặt cùng mã với Wi-Fi ESP32. Những lần sau, dùng PIN đó để đăng nhập. Setup giữ cấu hình hiện có trong gateway/.env.
+Mở dashboard và đặt PIN trong lần truy cập đầu tiên. PIN đăng nhập Gateway và PIN Wi-Fi của mạch được lưu riêng. Chạy lại setup sẽ giữ cấu hình trong `gateway/.env`.
+
+### Chuẩn bị demo
+
+1. [Nạp YoloUNO và đặt PIN](firmware/yolouno-door/README.md), sau đó đóng Serial Monitor để Gateway dùng cổng USB.
+2. Dừng Gateway trước khi [cài thư viện và tải hai mô hình FaceID](gateway/README.md#webcam-và-faceid). Bước này cần cho T09.
+3. [Cấu hình MQTT và RPC](docs/planning/coreiot/README.md) trong `gateway/.env`. Bản mẫu để trống thông tin CoreIOT và tắt điều khiển từ xa. Chạy lại `scripts/start.cmd` sau khi cấu hình.
+4. [Kiểm tra hai chiều](docs/guides/test-plan.md#kiểm-tra-gateway-hai-chiều) và chuẩn bị [minh chứng theo từng tiêu chí](docs/requirements/rubric-evidence.md).
 
 ## Trạng thái hiện tại
 

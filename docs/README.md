@@ -15,7 +15,6 @@
 | [Rubric](requirements/rubric-evidence.md) | Tiêu chí và minh chứng |
 | [Ghi chú T15](requirements/t15-verification.md) | Khảo sát ngoài tổ hợp nộp hiện tại |
 | [Đề gốc PDF](references/ThongBao_BaiTapLon_IoT.pdf) | Tài liệu giảng viên, giữ nguyên nội dung |
-| [Gateway backlog](planning/gateway-backlog.md) | Các kịch bản còn cần kiểm tra |
 | [CoreIOT](planning/coreiot/README.md) | MQTT, dashboard, cảnh báo và thông báo |
 | [Báo cáo và video](report/README.md) | Quy cách hồ sơ nộp riêng |
 

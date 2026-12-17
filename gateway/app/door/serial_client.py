@@ -1,5 +1,6 @@
 """One background reader/writer for YoloUNO USB. Door commands are never replayed."""
 import json
+import logging
 import queue
 import sqlite3
 import threading
@@ -10,6 +11,9 @@ from uuid import UUID
 
 from .firmware import FirmwareError, FirmwareTransfer, MAX_IMAGE_BYTES, send_firmware
 from .protocol import Lines, allowed_door_action, board_event, board_event_gap, identity
+
+
+logger = logging.getLogger("uvicorn.error.serial")
 
 
 class DoorUnavailable(RuntimeError):
@@ -321,6 +325,7 @@ class SerialDoor:
                 return
             if ok and code not in {"EXECUTED", "ALREADY_IN_STATE", "EXECUTED_LOG_UNCERTAIN"}:
                 return
+            logger.info("[YoloUNO -> Gateway] USB action=%s result=%s", req.action, code)
             self._finish(req, "EXECUTED" if ok else "FAILED", code)
             self._pending = None
 
@@ -357,6 +362,8 @@ class SerialDoor:
                 frame["actor"] = req.actor
         try:
             self._send(port, frame)
+            if req.action in ("UNLOCK", "LOCK"):
+                logger.info("[Gateway -> YoloUNO] USB source=%s action=%s", req.method, req.action)
         finally:
             req.pin = None
 

@@ -318,7 +318,7 @@ Cạnh mới là trước false, giờ true. Xung 200 ms không làm mở lặp 
 
 **TH3:** đã quan sát mở; quá 60 giây từ luc_cua_mo thì cảnh báo, giữ chốt mở. Khép đủ 1 giây mới khóa/xóa cảnh báo. Mốc 60 giây này khác TH2.
 
-Cảnh báo hiện là cờ/UI/API; chưa có driver còi/buzzer được gán chân.
+Khi cửa mở đủ 60 giây, cap_nhat_coi điều khiển còi GPIO8 bằng LEDC ở 2 kHz, kêu 500 ms rồi nghỉ 1 giây theo chu kỳ.
 
 ### 7.5 Mất Echo
 
@@ -600,7 +600,7 @@ Task GatewaySerial xử lý hai lệnh cài AP qua USB. Tắt local echo và ghi
 ## 15. Các giới hạn cần biết
 
 1. Chốt là trạng thái lệnh, không phản hồi cơ khí; không chứng minh có người qua cửa.
-2. Chưa có còi vật lý, cảnh báo là cờ/UI/API.
+2. Kiểm tra còi GPIO8 trên mạch thật vì nếu ledcAttach thất bại thì cờ cảnh báo vẫn có thể bật.
 3. Nhận mở từ một mẫu >=7 dễ ảnh hưởng bởi nhiễu; chưa có lọc mở tương đương lọc khép.
 4. Không dựng lại chuyển động trong khoảng mất mẫu; timer dùng mốc quan sát.
 5. Web dùng xung 200 ms, có thể bỏ lỡ nếu controller chậm; 202 chưa có giao dịch kết quả riêng.

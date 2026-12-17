@@ -1,9 +1,6 @@
 # Phần cứng và đấu nối
 
-## Đã xác nhận từ người dùng
-
-- YoloUNO ESP32-S3; dùng PlatformIO. Arduino framework. Chu trình servo/siêu âm đã được người dùng thử trước đó; bản tích hợp mới vẫn cần test tổng hợp.
-- Mapping chân theo ảnh pinout người dùng cung cấp:
+## Sơ đồ chân YoloUNO ESP32-S3
 
 | Thành phần | Chân board | GPIO ESP32-S3 |
 |---|---|---|
